@@ -50,6 +50,20 @@ When successful you will see JSON with a message indicating a successful connect
 - Javascript
 - dotenv
 
+### Reflection
+
+**Why is it important to whitelist IP addresses in a real-world production environment? What are the risks of allowing connections from anywhere (0.0.0.0/0)?**
+
+It is important to ensure that you whitelist IP addresses in real-world production environment to eliminate the risk of malicious tampering to the MongoDB server. Without whitelisting or by allowing connections from anywhere, you welcome the threat of anyone having access to the cluster from anywhere. If someone were to obtain your connection string and password, they could easily access the account and make any changes to information or even worse, delete important database.
+
+**What is the purpose of the dotenv package? What other methods could you use to manage environment variables in a production environment (e.g., in a cloud hosting service)?**
+
+The dotenv package allows us to use the `.env` file to hide our most secret information that the public does not need access to. 
+
+**If your application failed to connect, what are the first few steps you would take to debug the issue?**
+
+If the application fails to connect, my first step is to check my `uri` (connection string). I want to ensure that I have provided it correctly. If it is correct, then next I would look at `my server.js` to ensure I have imported mongoDB correctly and that I am in fact using the variable I've assigned my new instance of MongoClient to. Lastly, I'd check my `try..catch` to check the syntax and ensure I have added await to the asynchronous areas of the code block.
+
 ### Useful resources
 
 **PerScholas** | MongoDB Fundamentals | Lessons 1-2
